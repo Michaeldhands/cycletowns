@@ -48,7 +48,6 @@ export function Footer() {
             <h4>Riders</h4>
             <Link href="/membership#subscribe">Subscribe</Link>
             <Link href="/membership#join">Join</Link>
-            <Link href="/feed">The feed</Link>
             <Link href="/login">Log in</Link>
           </div>
           <div className="ftcol">

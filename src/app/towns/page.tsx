@@ -4,7 +4,8 @@ import { TopBar } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
 import { TownCard } from "@/components/Cards";
 import { SCOPES, regionOf, placeLine } from "@/lib/towns";
-import { loadCatalog, rankTowns } from "@/lib/content";
+import { loadCatalog } from "@/lib/content";
+import { homeOrder } from "@/lib/distinctions";
 
 export const metadata: Metadata = {
   title: "All Cycletowns",
@@ -18,7 +19,7 @@ export default async function TownsPage({ searchParams }: PageProps<"/towns">) {
   const match = (name: string, region: string, country: string) =>
     !q || `${name} ${region} ${country}`.toLowerCase().includes(q);
   const c = await loadCatalog();
-  const towns = rankTowns(c).filter((t) => (scope === "all" || regionOf(t.country) === scope) && match(t.name, t.region, t.country));
+  const towns = c.towns.slice().sort(homeOrder).filter((t) => (scope === "all" || regionOf(t.country) === scope) && match(t.name, t.region, t.country));
   const lite = c.lite.filter((t) => (scope === "all" || regionOf(t.country) === scope) && match(t.name, t.region, t.country));
   return (
     <>

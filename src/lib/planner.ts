@@ -89,7 +89,7 @@ export function buildPlan(t: PlanTown, input: PlanInput): Plan {
   const scored = t.routes.map((r) => ({ r, disc: rideDiscipline(r), eff: effortOf(r) }));
   const preferred = scored.filter((x) => wantsAll || x.disc === input.discipline);
   const rest = scored.filter((x) => !preferred.includes(x));
-  const pool = [...preferred, ...rest].filter((x) => x.eff.score <= cap + 1);
+  const pool = [...preferred, ...rest].filter((x) => x.eff.score <= cap);
   const usable = pool.length ? pool : scored;
 
   // Races inside the window become their own day.
@@ -195,11 +195,15 @@ export function buildPlan(t: PlanTown, input: PlanInput): Plan {
       });
       return;
     }
-    const { pick, repeat } = chosen.get(i) || { repeat: false };
-    const cafe = cafeFor(i);
-    const notes: string[] = [];
     const isFirst = i === firstRide;
     const isLast = i === lastRide && days > 1;
+    const got = chosen.get(i) || { repeat: false };
+    // Travel days are for spinning, not for the hardest thing in town: if the only routes left
+    // are hard, the day becomes an easy hour around town instead.
+    const travel = (isFirst || isLast) && days > 1 && i !== bigDay;
+    const { pick, repeat } = travel && (got.pick?.eff.score ?? 0) >= 3 ? { pick: undefined, repeat: false } : got;
+    const cafe = cafeFor(i);
+    const notes: string[] = [];
     if (isFirst) {
       notes.push((pick?.eff.score ?? 0) >= 3
         ? "Arrival day. If you've travelled a long way, save this one for tomorrow and just spin."
@@ -216,8 +220,8 @@ export function buildPlan(t: PlanTown, input: PlanInput): Plan {
     const discLabel = pick ? (pick.disc === "climbs" ? "Climb" : pick.disc === "mtb" ? "MTB" : pick.disc[0].toUpperCase() + pick.disc.slice(1)) : "";
     out.push({
       day, date: slot.date, kind: "ride",
-      title: pick ? pick.r.n : "Explore on feel",
-      subtitle: pick ? `${pick.eff.label} · ${discLabel}` : "your call — the town guide has the full list",
+      title: pick ? pick.r.n : travel ? "An easy spin" : "Explore on feel",
+      subtitle: pick ? `${pick.eff.label} · ${discLabel}` : travel ? "an hour around town, no route needed" : "your call — the town guide has the full list",
       route: pick ? { name: pick.r.n, note: pick.r.note, discipline: pick.disc, effort: pick.eff.label } : undefined,
       cafe: cafe ? { name: cafe.n, note: cafe.note } : undefined,
       notes,

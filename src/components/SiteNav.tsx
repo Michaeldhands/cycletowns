@@ -26,7 +26,6 @@ const PRIMARY: [key: MessageKey, href: string][] = [
 
 const SECONDARY: [key: MessageKey, href: string][] = [
   ["nav.planTrip", "/plan"],
-  ["nav.feed", "/feed"],
   ["nav.membership", "/membership"],
   ["nav.shop", "/shop"],
   ["nav.partners", "/partners"],

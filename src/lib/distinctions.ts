@@ -48,3 +48,15 @@ export function distinctionOf(t: Pick<Town, "score" | "distinction" | "distincti
 export function guideOrder<T extends Pick<Town, "score" | "distinction" | "distinctionStatus" | "name">>(a: T, b: T): number {
   return distinctionOf(b).level - distinctionOf(a).level || a.name.localeCompare(b.name);
 }
+
+/** Where the guide starts: Victoria, then the rest of Australia, then the world. Used wherever
+    towns are offered as choices (home, town list, planner, loop builder) — the guide page itself
+    stays in distinction order. */
+export function homeRank(t: { region: string; country: string }): number {
+  if (t.country === "Australia" && /victoria/i.test(t.region)) return 0;
+  if (t.country === "Australia") return 1;
+  return 2;
+}
+export function homeOrder<T extends Pick<Town, "score" | "distinction" | "distinctionStatus" | "name" | "region" | "country">>(a: T, b: T): number {
+  return homeRank(a) - homeRank(b) || guideOrder(a, b);
+}

@@ -20,11 +20,11 @@ import { eventsForTown } from "@/lib/events";
 import { loadEvents } from "@/lib/events-data";
 import { EventCard } from "@/components/EventCards";
 import { fetchTownReviews } from "@/lib/reviews";
-import { CRITERIA, DISTINCTIONS, distinctionOf } from "@/lib/distinctions";
+import { CRITERIA, DISTINCTIONS, distinctionOf, homeOrder } from "@/lib/distinctions";
 import { Distinction } from "@/components/Distinction";
 import { fetchFeed, fetchTownGroups } from "@/lib/community";
 import { isConnected } from "@/lib/strava-server";
-import { hasStrava } from "@/lib/strava";
+import { hasStrava, km } from "@/lib/strava";
 import { loadCatalog, rankTowns, type Catalog } from "@/lib/content";
 import { PostCard, PostComposer } from "@/components/Community";
 import { photoURL, ridePic, townHero, townImages } from "@/lib/images";
@@ -119,9 +119,19 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
   const w = whenFor(c, t);
   const events = eventsForTown(await loadEvents(), t.id);
   const seedo = c.seeDo[t.id] || [];
-  const related = rankTowns(c).filter((x) => x.id !== t.id && regionOf(x.country) === regionOf(t.country)).slice(0, 4);
+  // Nearby means nearby: the closest guides within a long weekend's drive, not "same continent".
+  const here = c.geo[t.id];
+  const related = here
+    ? c.towns
+        .filter((x) => x.id !== t.id && c.geo[x.id])
+        .map((x) => ({ x, d: km(here, c.geo[x.id]) }))
+        .filter((o) => o.d <= 300) // a drive, not a ferry
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 4)
+        .map((o) => o.x)
+    : [];
   const cat = t.tags[0]?.toLowerCase() || "road";
-  const more = related.length >= 2 ? related : c.towns.slice().sort((a, b) => catScore(b, cat) - catScore(a, cat)).filter((x) => x.id !== t.id).slice(0, 4);
+  const more = related.length >= 2 ? related : [...related, ...c.towns.slice().sort(homeOrder).filter((x) => x.id !== t.id && !related.includes(x))].slice(0, 4);
 
   return (
     <>
@@ -158,14 +168,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               <Link href={`/plan?town=${t.id}`} className="lk-coral big">
                 ✨ Plan my trip here
               </Link>
-              <Link href={`/loop?town=${t.id}`} className="lk-ghost big onphoto">
-                🔁 Build a loop
-              </Link>
-              {/victoria/i.test(t.region) && t.country === "Australia" && (
-                <AskButton q={`What should I ride in ${t.name}?`} className="lk-ghost big onphoto">
-                  💬 Ask about {t.name}
-                </AskButton>
-              )}
               <SaveButton id={t.id} light userId={me?.id ?? null} />
             </div>
           </div>
@@ -193,7 +195,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               <span>
                 <i style={{ background: "#FD3D35" }} /> Ride start
               </span>
-              <span style={{ fontWeight: 600 }}>Café, shop and route pins are coming as we map each town.</span>
             </div>
           </div>
           <div className="wscorebox" style={{ maxWidth: "none" }}>
@@ -354,7 +355,8 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
       )}
 
 
-      {/* GROUPS */}
+      {/* GROUPS — only once there are some; an empty room helps nobody */}
+      {groups.length > 0 && (
       <div className="wsec">
         <div className="wh">
           <div>
@@ -385,8 +387,10 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
           </div>
         )}
       </div>
+      )}
 
-      {/* TOWN FEED */}
+      {/* TOWN FEED — likewise hidden until riders have posted */}
+      {posts.length > 0 && (
       <div className="wsec">
         <div className="wh">
           <div>
@@ -403,6 +407,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
           <PostComposer userId={me?.id ?? null} townId={t.id} />
         </div>
       </div>
+      )}
 
       {/* CAFÉS / SHOPS / THINGS */}
       <SectionCarousel
@@ -477,7 +482,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
         <div className="wsec" style={{ paddingBottom: 40 }}>
           <div className="wh">
             <div>
-              <h2>More Cycletowns nearby</h2>
+              <h2>{related.length >= 2 ? "More Cycletowns nearby" : "Where to ride next"}</h2>
               <span className="wsub">keep exploring</span>
             </div>
           </div>
@@ -488,6 +493,9 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
           </div>
           <div className="photocredit" style={{ margin: "26px 0 0" }}>
             {t.photo ? "Town photos via Wikimedia Commons (CC). " : ""}Rider and venue imagery is licensed stock; venue cards link to Google Maps.
+          </div>
+          <div className="photocredit" style={{ margin: "8px 0 0" }}>
+            Know {t.name}? <Link href={`/contact?about=${encodeURIComponent(t.name)}`}>Correct this page, or add a business we’ve missed ›</Link>
           </div>
         </div>
       )}

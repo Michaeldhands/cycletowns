@@ -12,7 +12,9 @@ const CARDS: [string, string, string][] = [
   ["🛟", "Rider support", "support@cycletowns.com"],
 ];
 
-export default function Contact() {
+export default async function Contact({ searchParams }: PageProps<"/contact">) {
+  const sp = await searchParams;
+  const about = typeof sp.about === "string" ? sp.about.slice(0, 80) : "";
   return (
     <ProsePage
       kick="Contact"
@@ -34,7 +36,7 @@ export default function Contact() {
         <h3>Or send a message</h3>
         <div className="field"><label>Your name</label><input name="name" required /></div>
         <div className="field"><label>Email</label><input type="email" name="email" required /></div>
-        <div className="field"><label>Message</label><textarea name="message" rows={5} required /></div>
+        <div className="field"><label>Message</label><textarea name="message" rows={5} required defaultValue={about ? `About the ${about} page — what's wrong or missing:\n\n` : undefined} /></div>
         <button type="submit" className="lk-coral big">Send</button>
       </NetlifyForm>
       <div className="wprose" style={{ marginTop: 8 }}>

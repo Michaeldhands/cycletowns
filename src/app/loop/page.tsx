@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { LoopBuilder, type LoopTown } from "@/components/LoopBuilder";
 import { loadCatalog } from "@/lib/content";
 import { currentUser } from "@/lib/supabase/server";
+import { homeOrder } from "@/lib/distinctions";
 
 export const metadata: Metadata = {
   title: "Route planner — build a loop",
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function LoopPage({ searchParams }: PageProps<"/loop">) {
   const sp = await searchParams;
   const [c, me] = await Promise.all([loadCatalog(), currentUser()]);
-  const towns: LoopTown[] = c.towns.map((t) => ({ id: t.id, name: t.name, lat: c.geo[t.id]?.lat ?? null, lng: c.geo[t.id]?.lng ?? null }));
+  const towns: LoopTown[] = c.towns.slice().sort(homeOrder).map((t) => ({ id: t.id, name: t.name, lat: c.geo[t.id]?.lat ?? null, lng: c.geo[t.id]?.lng ?? null }));
   const initial = typeof sp.town === "string" ? sp.town : undefined;
   return (
     <>

@@ -5,6 +5,7 @@ import { PlanBuilder, type TownOption } from "@/components/PlanBuilder";
 import { loadCatalog } from "@/lib/content";
 import { currentUser } from "@/lib/supabase/server";
 import type { PlanTown } from "@/lib/planner";
+import { homeOrder } from "@/lib/distinctions";
 
 export const metadata: Metadata = {
   title: "Plan my trip",
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
 export default async function Plan({ searchParams }: PageProps<"/plan">) {
   const sp = await searchParams;
   const [c, me] = await Promise.all([loadCatalog(), currentUser()]);
-  const towns: TownOption[] = c.towns.map((t) => ({ id: t.id, name: t.name, region: t.region, country: t.country, flag: t.flag }));
+  const towns: TownOption[] = c.towns.slice().sort(homeOrder).map((t) => ({ id: t.id, name: t.name, region: t.region, country: t.country, flag: t.flag }));
   const data: Record<string, PlanTown> = {};
   c.towns.forEach((t) => {
     data[t.id] = {

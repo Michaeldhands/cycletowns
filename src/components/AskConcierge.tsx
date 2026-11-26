@@ -186,14 +186,14 @@ export function AskConcierge({ enabled, signedIn, initial, autoSend, pending, st
 
 function inline(s: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(\s*<?([^)>]+?)>?\s*\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index));
     if (m[1]) out.push(<b key={m.index}>{m[1]}</b>);
     else {
-      const href = m[3];
+      const href = m[3].trim().replace(/ /g, "%20");
       if (href.startsWith("/")) out.push(<Link key={m.index} href={href}>{m[2]}</Link>);
       else if (/^https:\/\//.test(href)) out.push(<a key={m.index} href={href} target="_blank" rel="noopener nofollow">{m[2]}</a>);
       else out.push(m[2]);

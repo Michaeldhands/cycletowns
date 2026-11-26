@@ -11,7 +11,7 @@ import { starters } from "@/lib/ask/starters";
 import { CAT_DEFS } from "@/lib/towns";
 import { loadArticles, loadCatalog, rankTowns } from "@/lib/content";
 import { OriginalCard } from "@/components/NewsCards";
-import { DISTINCTIONS } from "@/lib/distinctions";
+import { DISTINCTIONS, homeOrder } from "@/lib/distinctions";
 import { Wheels } from "@/components/Distinction";
 
 export const revalidate = 300;
@@ -26,7 +26,7 @@ export const revalidate = 300;
 export default async function Home() {
   const [c, articles, banners] = await Promise.all([loadCatalog(), loadArticles(), loadBanners()]);
   const ranked = rankTowns(c);
-  const feat = ranked.slice(0, 8);
+  const feat = c.towns.slice().sort(homeOrder).slice(0, 8);
   const loopTown = c.towns.find((t) => t.id === "bright") || ranked[0];
 
   return (
