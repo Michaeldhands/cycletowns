@@ -22,6 +22,8 @@ import { EventCard } from "@/components/EventCards";
 import { fetchTownReviews } from "@/lib/reviews";
 import { CRITERIA, DISTINCTIONS, distinctionOf, homeOrder } from "@/lib/distinctions";
 import { Distinction } from "@/components/Distinction";
+import { Inspection } from "@/components/Inspection";
+import { inEdition, inspectionFor, staysFor, EDITION } from "@/lib/edition";
 import { fetchFeed, fetchTownGroups } from "@/lib/community";
 import { isConnected } from "@/lib/strava-server";
 import { hasStrava, km } from "@/lib/strava";
@@ -110,6 +112,9 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
 
   const [{ reviews, score }, groups, posts] = await Promise.all([fetchTownReviews(t.id), fetchTownGroups(t.id), fetchFeed({ townId: t.id, limit: 6 })]);
   const dist = distinctionOf(t);
+  const judged = inEdition(t);            // outside the edition a town is researched, not yet judged
+  const insp = inspectionFor(t.id);
+  const stays = staysFor(t.id);
   const riders = score && score.review_count > 0 ? score : null;
   const mine = me ? reviews.find((r) => r.user_id === me.id) : undefined;
   const stravaOn = hasStrava() && Boolean(me) && Boolean(mine);
@@ -142,18 +147,11 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
         <div className="wov">
           <div className="winner">
             <div className="bc">
-              <Link href="/">Cycletowns</Link> › {t.region} › <b>{t.name}</b>
-            </div>
-            <div className="awards">
-              {t.tags.slice(0, 3).map((x) => (
-                <span className="award" key={x}>
-                  {x}
-                </span>
-              ))}
+              <Link href="/rankings">The guide</Link> › {t.region} › <b>{t.name}</b>
             </div>
             <h1>{t.name}</h1>
             <div className="meta">
-              <Distinction level={dist.level} status={dist.status} variant="onphoto" />
+              {judged ? <Distinction level={dist.level} status={dist.status} variant="onphoto" /> : <span className="sc">Not yet in the guide</span>}
               {riders && (
                 <span className="sc" title="Riders say — kept separate from the guide's distinction">
                   Riders say ★ {riders.score.toFixed(1)} · {plural(riders.review_count, "review")}
@@ -162,11 +160,10 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               <span className="sc">
                 {t.flag} {placeLine(t.region, t.country)}
               </span>
-              <span className="sc">{plural(t.routes.length, "route")} · {plural(t.cafes.length, "café")} · {plural(t.shops.length, "shop")}</span>
             </div>
             <div className="wbar">
               <Link href={`/plan?town=${t.id}`} className="lk-coral big">
-                ✨ Plan my trip here
+                Plan a trip here
               </Link>
               <SaveButton id={t.id} light userId={me?.id ?? null} />
             </div>
@@ -174,6 +171,18 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
         </div>
       </div>
 
+      {!judged && (
+        <div className="wsec" style={{ paddingBottom: 0 }}>
+          <div className="outside">
+            <b>Outside {EDITION.title.toLowerCase()}.</b> {t.name} is on the roadmap: researched, not yet judged. It joins the
+            guide, with a distinction, when its edition is published. <Link href="/rankings">See the guide ›</Link>
+          </div>
+        </div>
+      )}
+
+      {insp ? (
+        <Inspection town={t.name} level={dist.level} insp={insp} stays={stays} />
+      ) : (
       <div className="wsec">
         <p style={{ fontSize: 16, color: "var(--grey-d)", maxWidth: 800, lineHeight: 1.55 }}>{t.blurb}</p>
         {imgs.length > 1 && (
@@ -186,6 +195,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
           </div>
         )}
       </div>
+      )}
 
       <div className="wsec">
         <div className="twocol">
@@ -199,11 +209,11 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
           </div>
           <div className="wscorebox" style={{ maxWidth: "none" }}>
             <h3 style={{ fontSize: 14, fontWeight: 800 }}>
-              {DISTINCTIONS[dist.level].name} — {DISTINCTIONS[dist.level].short.toLowerCase()}
+              {judged ? `${DISTINCTIONS[dist.level].name} — ${DISTINCTIONS[dist.level].short.toLowerCase()}` : "Not yet judged"}
             </h3>
             <div className="csub" style={{ color: "var(--grey-m)", fontSize: 12.5, margin: "2px 0 10px", lineHeight: 1.5 }}>
-              {DISTINCTIONS[dist.level].line}{" "}
-              {dist.status === "inspected"
+              {judged ? DISTINCTIONS[dist.level].line : "Researched for a future edition."}{" "}
+              {!judged ? "" : dist.status === "inspected"
                 ? `Confirmed by an anonymous inspection${t.inspectedAt ? ` (${new Date(t.inspectedAt).toLocaleDateString("en-AU", { month: "long", year: "numeric" })})` : ""}.`
                 : "Provisional — set from desk research until one of our inspectors rides here, unannounced and at our expense."}{" "}
               <Link href="/how-rankings-work">How the guide works ›</Link>
@@ -213,7 +223,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
             ))}
             <div style={{ marginTop: 12 }}>
               <a href="#review" className="lk-coral" style={{ fontSize: 13 }}>
-                ⭐ {mine ? "Update your review" : `Review ${t.name}`}
+                {mine ? "Update your review" : `Review ${t.name}`}
               </a>
             </div>
           </div>
@@ -341,7 +351,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
         <div className="wsec">
           <div className="wh">
             <div>
-              <h2>🏁 Events here</h2>
+              <h2>Events here</h2>
               <span className="wsub">Mass-participation rides you can actually enter — checked against the organiser&rsquo;s own site</span>
             </div>
             <Link href="/events" className="lk-ghost" style={{ textDecoration: "none", padding: "7px 13px", fontSize: 12.5 }}>

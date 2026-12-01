@@ -8,48 +8,47 @@ export default function About() {
   return (
     <ProsePage
       kick="About"
-      title="Made by cyclists, for cyclists."
-      lead="Cycletowns is the discovery hub for cycle tourism — the place riders go to find the world’s best towns to ride, plan the trip, and connect with the people who ride them."
+      title="A guide, not a directory."
+      lead="Cycletowns is an independent guide to the world’s best cycling towns — judged by inspectors who ride unannounced and pay their own way."
     >
       <div className="wprose">
         <p>
-          It started with a simple frustration: the best intel about where to ride lives in riders’ heads, not on the sites
-          trying to sell you a holiday. So we built the place that puts riders first — a living, global guide to the world’s
-          great cycling towns, chosen and judged by us, with riders free to have their say beside it.
+          Everyone who rides knows a town that gets it right: climbs from the door, roads that feel safe, a café that opens
+          early and doesn’t blink at cleats, somewhere to lock the bike that isn’t the car park. And everyone has followed a
+          glossy “cycling destination” page to a town that didn’t. The information riders need is scattered, out of date, or
+          paid for by the place being described.
         </p>
-        <h3>Why we’re different</h3>
         <p>
-          No one pays for a place in the guide, ever. Every town is judged on the same five things — the riding, the climbing,
-          the roads, the stops and the welcome — and the best carry one, two or three wheels. Our inspectors ride
-          unannounced and pay their own way; until they have, a distinction is marked provisional. What riders think sits
-          beside it, never inside it. <Link href="/how-rankings-work">How the guide works ›</Link>
+          The Michelin Guide solved the same problem for food more than a century ago: anonymous inspectors, the same
+          standard everywhere, a few distinctions that mean something, and a rule that no one can buy one. Cycletowns brings
+          that model to riding.
         </p>
-        <h3>What you can do</h3>
+        <h3>How it works</h3>
         <p>
-          Discover and compare towns, find the best rides, café stops and bike shops, find mass-participation events worth
-          entering, build your own loops, and plan your trip around when each town rides best. Browse it all free — no account needed.
+          Every town is judged on the same five things — the riding, the climbing, the roads, the stops and the welcome. The
+          best carry one, two or three wheels. Inspectors ride unannounced; until they have, a distinction is marked
+          provisional. What riders think sits beside each entry, never inside it. <Link href="/how-rankings-work">How the guide works ›</Link>
         </p>
-        <h3>The community</h3>
+        <h3>One edition at a time</h3>
         <p>
-          Subscribe free for the newsletter, or create a free account to review the towns you’ve ridden and post ride
-          reports. Riders who want to back the work can <Link href="/membership#join">join as members</Link> — membership
-          pays for inspections no town can buy, and gives cyclists a stronger voice.
+          Like a Michelin city guide, we publish a region in full before moving on. The first edition is Victoria, then the
+          rest of Australia, then the towns the world rides to.
         </p>
-        <h3>For partners</h3>
+        <h3>Who we are</h3>
         <p>
-          Cafés, bike shops, stays, brands and tourism boards can partner with us to reach riders who actually go. Partners
-          never buy a place or a distinction in the guide. <Link href="/partners">Partner with us ›</Link>
+          Cycletowns is published by Sport2040, an Australian company, and led by founder <b>Michael Hands</b>. Our inspectors
+          are anonymous by design: they are experienced riders and writers who are paid by us and by no one else, and who never
+          tell a town they are coming.
         </p>
-        <h3>The vision</h3>
+        <h3>How it is paid for</h3>
         <p>
-          Cycling has never just been about the ride — it’s about the people you share it with. Cycletowns is built to{" "}
-          <b>connect the cycle-tourism community</b>: riders, locals and the businesses that look after them, all in
-          one place. A home for everyone who shares the passion — where like-minded riders find the best places to ride, find
-          their people, and pass on what they know, so every trip after gets a little better.
+          By readers who choose to become members, by regions that fund an edition so inspectors can get there sooner, and by
+          partners who reach riders through clearly labelled advertising. None of them can buy a place or a distinction.{" "}
+          <Link href="/for-regions">For regions ›</Link> · <Link href="/membership">Subscribe or join ›</Link>
         </p>
       </div>
       <div className="row btnpair" style={{ gap: 10, marginTop: 20, flexWrap: "wrap" }}>
-        <Link href="/towns" className="lk-coral big">Explore towns</Link>
+        <Link href="/rankings" className="lk-coral big">Read the guide</Link>
         <Link href="/how-rankings-work" className="lk-ghost big">How the guide works</Link>
       </div>
     </ProsePage>

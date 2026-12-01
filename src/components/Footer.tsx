@@ -52,6 +52,7 @@ export function Footer() {
           </div>
           <div className="ftcol">
             <h4>For partners</h4>
+            <Link href="/for-regions">For regions</Link>
             <Link href="/partners">Become a partner</Link>
             <Link href="/partners#cafe">Cafés &amp; bike shops</Link>
             <Link href="/partners#stay">Stays &amp; hotels</Link>

@@ -6,6 +6,7 @@ import { TownCard } from "@/components/Cards";
 import { SCOPES, regionOf, placeLine } from "@/lib/towns";
 import { loadCatalog } from "@/lib/content";
 import { homeOrder } from "@/lib/distinctions";
+import { inEdition } from "@/lib/edition";
 
 export const metadata: Metadata = {
   title: "All Cycletowns",
@@ -19,7 +20,7 @@ export default async function TownsPage({ searchParams }: PageProps<"/towns">) {
   const match = (name: string, region: string, country: string) =>
     !q || `${name} ${region} ${country}`.toLowerCase().includes(q);
   const c = await loadCatalog();
-  const towns = c.towns.slice().sort(homeOrder).filter((t) => (scope === "all" || regionOf(t.country) === scope) && match(t.name, t.region, t.country));
+  const towns = c.towns.slice().sort(homeOrder).filter((t) => inEdition(t) && (scope === "all" || regionOf(t.country) === scope) && match(t.name, t.region, t.country));
   const lite = c.lite.filter((t) => (scope === "all" || regionOf(t.country) === scope) && match(t.name, t.region, t.country));
   return (
     <>
@@ -31,19 +32,6 @@ export default async function TownsPage({ searchParams }: PageProps<"/towns">) {
           <div className="lead">
             Full guides — routes, café stops, bike shops, races and when to go — for every town below. Tap a region to
             narrow it down.
-          </div>
-          <div className="scopebar" style={{ justifyContent: "center", marginBottom: 26 }}>
-            <span className="scopelab">📍 Show me:</span>
-            {SCOPES.map((s) => (
-              <Link
-                key={s.id}
-                href={`/towns?region=${s.id}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-                className={"scopechip" + (scope === s.id ? " on" : "")}
-                style={{ textDecoration: "none" }}
-              >
-                {s.label}
-              </Link>
-            ))}
           </div>
           {towns.length === 0 && lite.length === 0 && (
             <p style={{ textAlign: "center", color: "var(--grey-d)" }}>

@@ -5,6 +5,7 @@ import { LITE_TOWNS, RACES, TOWNS, TOWN_GEO, TOWN_SEEDO, TOWN_WHEN, slugify, typ
 import { ARTICLES, type Article } from "@/lib/news";
 import { type TownScore } from "@/lib/reviews-types";
 import { guideOrder } from "@/lib/distinctions";
+import { applyEdition } from "@/lib/edition";
 
 export type TownRow = {
   id: string; name: string; region: string; country: string; flag: string; currency: string; status: "full" | "radar" | "hidden";
@@ -62,7 +63,7 @@ const withoutFull = (lite: LiteTown[], full: Town[]): LiteTown[] => {
   return lite.filter((l) => !taken.has(l.slug) && !taken.has(slugify(l.name)));
 };
 
-const bundled = (): Catalog => ({ towns: TOWNS, lite: withoutFull(LITE_TOWNS, TOWNS), geo: TOWN_GEO, when: TOWN_WHEN, seeDo: TOWN_SEEDO, races: RACES, source: "bundled" });
+const bundled = (): Catalog => applyEdition({ towns: TOWNS, lite: withoutFull(LITE_TOWNS, TOWNS), geo: TOWN_GEO, when: TOWN_WHEN, seeDo: TOWN_SEEDO, races: RACES, source: "bundled" });
 
 /** Everything needed to render town lists and guides. One query set per request; pages cache via `revalidate`. */
 export async function loadCatalog(): Promise<Catalog> {
@@ -88,11 +89,11 @@ export async function loadCatalog(): Promise<Catalog> {
     (rc[r.town_id] ||= []).push({ kind: r.kind, badge: r.badge, name: r.name, series: r.series ?? undefined, km: Number(r.km ?? 0), vert: Number(r.vert ?? 0), date: r.race_date ?? undefined, status: r.status ?? undefined, disc: r.discipline ?? undefined, note: r.note ?? undefined });
   });
   const fullTowns = full.map((t) => rowToTown(t, (places as PlaceRow[]) || [], verified));
-  return {
+  return applyEdition({
     towns: fullTowns,
     lite: withoutFull(rows.filter((t) => t.status === "radar").map((t) => ({ slug: t.id, name: t.name, region: t.region, country: t.country, flag: t.flag })), fullTowns),
-    geo, when, seeDo, races: rc, source: "db",
-  };
+    geo, when, seeDo, races: rc, source: "db" as const,
+  });
 }
 
 /**

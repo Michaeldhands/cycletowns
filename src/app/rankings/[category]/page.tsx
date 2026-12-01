@@ -9,6 +9,7 @@ import { CAT_DEFS, CAT_HERO, SCOPES, catDef, catScore, regionOf, placeLine } fro
 import { loadCatalog } from "@/lib/content";
 import { DISTINCTIONS, distinctionOf, guideOrder } from "@/lib/distinctions";
 import { Wheels } from "@/components/Distinction";
+import { inEdition } from "@/lib/edition";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,10 +31,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
   if (!d) notFound();
   const c = await loadCatalog();
   // Towns known for this kind of riding first, then the rest of the guide — each with its distinction.
-  const full = c.towns.slice().sort((a, b) => catScore(b, d.id) - catScore(a, d.id) || guideOrder(a, b)).filter((t) => scope === "all" || regionOf(t.country) === scope);
+  const full = c.towns.slice().sort((a, b) => catScore(b, d.id) - catScore(a, d.id) || guideOrder(a, b)).filter((t) => inEdition(t) && (scope === "all" || regionOf(t.country) === scope));
   // radar towns named as heroes for this category
   const heroNames = new Set(CAT_HERO[d.id] || []);
-  const lite = c.lite.filter((t) => heroNames.has(t.name) && (scope === "all" || regionOf(t.country) === scope));
+  const lite = c.lite.filter((t) => inEdition(t) && heroNames.has(t.name) && (scope === "all" || regionOf(t.country) === scope));
   const scopeName = SCOPES.find((s) => s.id === scope)?.label || "🌏 Worldwide";
   return (
     <>
@@ -71,22 +72,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
             </Link>
           ))}
         </div>
-        <div className="scopebar">
-          {SCOPES.map((s) => (
-            <Link
-              key={s.id}
-              href={`/rankings/${d.id}${s.id !== "all" ? `?region=${s.id}` : ""}`}
-              className={"scopechip" + (s.id === scope ? " on" : "")}
-              style={{ textDecoration: "none" }}
-            >
-              {s.label}
-            </Link>
-          ))}
-        </div>
       </div>
       {full.length === 0 && lite.length === 0 ? (
         <div className="wsec">
-          <div className="unlocknote">No {d.label} towns in this region yet — try 🌏 Worldwide.</div>
+          <div className="unlocknote">No {d.label} towns in this region yet — see the whole guide.</div>
         </div>
       ) : (
         <div className="wsec" style={{ paddingTop: 0 }}>
@@ -133,7 +122,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
       )}
       <div className="wsec" style={{ textAlign: "center", paddingTop: 6, paddingBottom: 40 }}>
         <Link href="/plan" className="lk-coral big">
-          ✨ Plan a trip
+          Plan a trip
         </Link>{" "}
         &nbsp;{" "}
         <Link href="/" className="lk-ghost big">

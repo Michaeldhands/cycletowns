@@ -1,0 +1,382 @@
+{
+ "edition": {
+  "id": "victoria",
+  "name": "Victoria",
+  "title": "The Victoria edition"
+ },
+ "note": "Sample entries are written to show what a finished, inspected guide entry looks like. They are built from published facts (sources listed with each) and have not yet been inspected in person.",
+ "towns": {
+  "bright": {
+   "distinction": 2,
+   "shops": [
+    {
+     "n": "Cyclepath",
+     "s": 0,
+     "note": "Bike hire and repairs in town.",
+     "hire": true
+    },
+    {
+     "n": "All Terrain Cycles",
+     "s": 0,
+     "note": "Bike hire and repairs in town.",
+     "hire": true
+    },
+    {
+     "n": "Bright Brewery",
+     "s": 0,
+     "note": "Bike racks, a maintenance station, locks and water refill at Howitt Park, on the rail trail. Not a hire shop."
+    }
+   ],
+   "stays": [
+    {
+     "n": "Bright Colonial Motel",
+     "facts": [
+      "Bike wash bay",
+      "Maintenance bench",
+      "Security shed with lockable bike racks"
+     ],
+     "src": {
+      "label": "Australian Traveller",
+      "url": "https://australiantraveller.com/vic/high-country/bright/best-bright-accommodation"
+     }
+    },
+    {
+     "n": "BIG4 Tasman Holiday Parks – Bright",
+     "facts": [
+      "Bike wash bay for mountain bikes"
+     ],
+     "src": {
+      "label": "Australian Traveller",
+      "url": "https://australiantraveller.com/vic/high-country/bright/best-bright-accommodation"
+     }
+    },
+    {
+     "n": "Bright Velo",
+     "facts": [
+      "Heritage suites, each named after a cyclist",
+      "Bike facilities not yet confirmed"
+     ],
+     "src": {
+      "label": "Australian Traveller",
+      "url": "https://australiantraveller.com/vic/high-country/bright/best-bright-accommodation"
+     }
+    }
+   ],
+   "inspection": {
+    "verdict": "Three of the country’s great climbs within reach of the main street, and a town that has organised itself around the people who ride them.",
+    "body": [
+     "Bright sits where the Ovens Valley narrows towards the Alps, and on a clear autumn morning the order of business is obvious. Mt Buffalo rises behind the town, Tawonga Gap is a short roll up the valley, and Hotham and Falls Creek are a day’s ride away. Few places in Australia put this much climbing this close to a good coffee.",
+     "The Murray to Mountains Rail Trail gives the town its other face. Sealed, flat and away from cars, it brings families and gentler riders into the same main street as the climbers, and finishes at Howitt Park. The mix is the point: a bunch can split for the morning and meet again for lunch.",
+     "What lifts Bright above a good base is the welcome. Businesses expect bikes — racks, water and a maintenance stand at the brewery, wash bays and lockable storage at the better motels, two workshops in town for hire and repairs. It is crowded in the summer holidays and the autumn festival weeks. September and early November are quieter, and better for it."
+    ],
+    "rideFirst": [
+     {
+      "n": "Mt Buffalo",
+      "facts": "From the edge of town to The Horn — the climb the town is known for."
+     },
+     {
+      "n": "Tawonga Gap",
+      "facts": "Over the gap to Mount Beauty. From the far side: 7.6 km at 6.3%, 479 m of climbing."
+     },
+     {
+      "n": "Murray to Mountains Rail Trail",
+      "facts": "Sealed and car-free, part of a network of more than 100 km."
+     }
+    ],
+    "goodToKnow": [
+     "Tour of Bright runs on the first weekend of December.",
+     "Peaks Challenge Falls Creek — 235 km over Tawonga Gap and Mt Hotham — passes through in March."
+    ],
+    "sources": [
+     {
+      "label": "Visit Bright — road cycling",
+      "url": "https://www.visitbright.com.au/things-to-do/bike-riding/road-cycling/"
+     },
+     {
+      "label": "Bright Brewery — Ride, Refuel, Relax",
+      "url": "https://brightbrewery.com.au/brewery/ride-refuel-relax/"
+     },
+     {
+      "label": "Bicycle Network — Tawonga Gap",
+      "url": "https://bicyclenetwork.com.au/newsroom/2020/01/30/the-climb-mt-beauty-to-tawonga-gap/"
+     },
+     {
+      "label": "Rural City of Wangaratta — Murray to Mountains",
+      "url": "https://www.wangaratta.vic.gov.au/Residents/Recreation/Trails-paths/Murray-to-Mountains-Trail"
+     }
+    ]
+   }
+  },
+  "falls-creek": {
+   "distinction": 2,
+   "town": {
+    "id": "falls-creek",
+    "name": "Mount Beauty · Falls Creek",
+    "region": "Victoria",
+    "country": "Australia",
+    "flag": "🇦🇺",
+    "cur": "$",
+    "score": 4.8,
+    "tags": [
+     "Alpine climbs",
+     "Road",
+     "Big days"
+    ],
+    "personas": [
+     "climber"
+    ],
+    "blurb": "A valley town at the foot of one of Australia’s longest climbs — 30 km from Mount Beauty to the ski village at Falls Creek.",
+    "scoreDims": {
+     "cafes": 4.3,
+     "routes": 4.8,
+     "safety": 4.5,
+     "climbs": 5.0,
+     "storage": 4.2
+    },
+    "cafes": [],
+    "shops": [],
+    "routes": [
+     {
+      "n": "Falls Creek from Mount Beauty",
+      "s": 4.9,
+      "note": "29.8 km at 3.9%, 1,164 m of climbing to the village gates.",
+      "km": 29.8,
+      "vert": 1164
+     },
+     {
+      "n": "Tawonga Gap",
+      "s": 4.6,
+      "note": "7.6 km at 6.3% from the Mount Beauty side, 479 m of climbing.",
+      "km": 7.6,
+      "vert": 479
+     },
+     {
+      "n": "The Alpine Loop",
+      "s": 4.9,
+      "note": "235 km via Bright, Mt Hotham, Dinner Plain and Omeo — the Peaks Challenge course.",
+      "km": 235,
+      "vert": 4000
+     }
+    ]
+   },
+   "geo": {
+    "lat": -36.74,
+    "lng": 147.17
+   },
+   "when": {
+    "ride": [
+     2,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     2
+    ],
+    "crowd": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1
+    ],
+    "best": "November to April, when the high road to Falls Creek is clear of snow.",
+    "peak": "The Peaks Challenge weekend in March, and the ski season up top.",
+    "quiet": "Late spring weekdays.",
+    "climate": "Alpine — the village sits above 1,650 m, so carry a layer even in summer."
+   },
+   "inspection": {
+    "verdict": "One of the longest sealed climbs in the country starts at the roundabout, and the town at the bottom knows exactly why you came.",
+    "body": [
+     "Mount Beauty is a small town with a very large hill. The road to Falls Creek leaves from the roundabout in the centre of town and does not really stop for 30 km: an honest opening ramp, a long undulating middle through Bogong Village, then steady climbing from the East Kiewa River to the brick wall at the village gates, more than 1,100 metres above where you started.",
+     "It is not a climb of brutal pitches — the average is under four per cent — but of patience, and in summer the light through the snow gums is reason enough to take it slowly. Tawonga Gap, steeper and shorter, waits on the other side of the valley for a second effort or a ride over to Bright.",
+     "This is also the home of Peaks Challenge, the 235 km loop over Tawonga Gap, Mt Hotham and the back of Falls Creek, and the roads carry the event’s reputation all year. Come for a long weekend, ride the climb fresh on the first morning, and save the loop for when you know your legs."
+    ],
+    "rideFirst": [
+     {
+      "n": "Falls Creek from Mount Beauty",
+      "facts": "29.8 km, average 3.9%, 1,164 m of climbing."
+     },
+     {
+      "n": "Tawonga Gap",
+      "facts": "7.6 km at 6.3% from the Mount Beauty side."
+     },
+     {
+      "n": "The Alpine Loop",
+      "facts": "235 km and more than 4,000 m — the Peaks Challenge course, ridden any day."
+     }
+    ],
+    "goodToKnow": [
+     "Peaks Challenge Falls Creek is held on the Labour Day long weekend in March.",
+     "Big Hill mountain bike park is about 700 m from the start of the climb."
+    ],
+    "sources": [
+     {
+      "label": "The Climbing Cyclist — Falls Creek (Mt Beauty side)",
+      "url": "https://theclimbingcyclist.com/climbs/alpine-national-park/falls-creek-mt-beauty-side/"
+     },
+     {
+      "label": "Bicycle Network — Tawonga Gap",
+      "url": "https://bicyclenetwork.com.au/newsroom/2020/01/30/the-climb-mt-beauty-to-tawonga-gap/"
+     },
+     {
+      "label": "Falls Creek — road cycling",
+      "url": "https://www.fallscreek.com.au/summer-activities/road-cycling/"
+     }
+    ]
+   }
+  },
+  "warburton": {
+   "distinction": 1,
+   "town": {
+    "id": "warburton",
+    "name": "Warburton",
+    "region": "Victoria",
+    "country": "Australia",
+    "flag": "🇦🇺",
+    "cur": "$",
+    "score": 4.7,
+    "tags": [
+     "MTB",
+     "Trail town",
+     "Close to Melbourne"
+    ],
+    "personas": [
+     "mtb"
+    ],
+    "blurb": "Melbourne’s mountain-bike town — 70 km of new trail in the hills above the Yarra, ninety minutes from the city.",
+    "scoreDims": {
+     "cafes": 4.4,
+     "routes": 4.7,
+     "safety": 4.6,
+     "climbs": 4.3,
+     "storage": 4.3
+    },
+    "cafes": [],
+    "shops": [],
+    "routes": [
+     {
+      "n": "Warburton Bike Park",
+      "s": 4.7,
+      "note": "70 km of purpose-built trail and up to 650 m of descending, with daily shuttles.",
+      "km": 70,
+      "vert": 650
+     }
+    ]
+   },
+   "geo": {
+    "lat": -37.754,
+    "lng": 145.69
+   },
+   "when": {
+    "ride": [
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "crowd": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "best": "Spring to autumn; the forest trails drain well, but winter is wet up high.",
+    "peak": "Easter and long weekends, now the bike park is open.",
+    "quiet": "Weekdays outside school holidays.",
+    "climate": "Cool mountain forest — mild summers, wet winters."
+   },
+   "inspection": {
+    "verdict": "A new trail network of real ambition, close enough to Melbourne for a day and good enough for a weekend.",
+    "body": [
+     "Warburton has always been a weekend escape — a river town in tall forest at the end of the Yarra Valley. The bike park has changed what that weekend is for. Opened in stages, with the first 30 km in 2025 and the network more than doubling at Easter 2026, it now runs from Mt Little Joe to Mt Tugwell with more than fifteen new trails.",
+     "The numbers that matter: 70 km of trail open, up to 650 metres of descending, and daily shuttles so the climbing is optional. The trails were built by World Trail, and the plan is for 160 km and 800 metres of vertical when the build is complete.",
+     "It is a mountain-bike town first. Road riders will find the valley pleasant rather than spectacular, and the town is still catching up with the crowds the trails now bring. That is the reason for one wheel rather than two — for now."
+    ],
+    "rideFirst": [
+     {
+      "n": "Warburton Bike Park",
+      "facts": "70 km open, up to 650 m of descending, daily shuttles."
+     }
+    ],
+    "goodToKnow": [
+     "Shuttles are booked through the bike park.",
+     "When finished, the network is planned at 160 km and 800 m of vertical."
+    ],
+    "sources": [
+     {
+      "label": "Bicycle Network — Warburton Bike Park launches (9 April 2026)",
+      "url": "https://bicyclenetwork.com.au/newsroom/2026/04/09/warburton-bike-park-launches/"
+     },
+     {
+      "label": "Time Out Melbourne (24 May 2026)",
+      "url": "https://www.timeout.com/melbourne/news/this-epic-mountain-bike-park-just-90-minutes-from-melbourne-has-more-than-doubled-in-size-052426"
+     }
+    ]
+   }
+  },
+  "beechworth": {
+   "distinction": 1,
+   "stays": [],
+   "inspection": {
+    "verdict": "A gold-rush town with a downhill rail trail to Yackandandah — and a climb back that earns the lunch.",
+    "body": [
+     "Beechworth is the most handsome town in the north-east: honey-coloured stone, wide streets and a main street that still looks like the 1850s paid for it. It is also the start of one of the region’s best easy days on a bike.",
+     "The rail trail to Yackandandah runs 31 km on a sealed surface and falls most of the way, so the morning is effortless. The return is the price: the climb back to Beechworth is steep in places, and riders who prefer to skip it can book one of the town’s shuttle operators. The trail is part of the Murray to Mountains network, more than 100 km in all.",
+     "For harder riding there is gravel and mountain biking close to town. What Beechworth lacks so far is evidence that its stays are set up for bikes — none we could find publishes secure bike storage. That is the first thing an inspector would check."
+    ],
+    "rideFirst": [
+     {
+      "n": "Beechworth to Yackandandah Rail Trail",
+      "facts": "31 km, sealed, mostly downhill out and a steep climb back."
+     },
+     {
+      "n": "Murray to Mountains Rail Trail",
+      "facts": "The Beechworth branch joins a network of more than 100 km."
+     }
+    ],
+    "goodToKnow": [
+     "Several bike, e-bike and shuttle operators work from Beechworth."
+    ],
+    "sources": [
+     {
+      "label": "Indigo Shire — Beechworth to Yackandandah Rail Trail",
+      "url": "https://www.indigoshire.vic.gov.au/Visiting/Visitors-to-our-Shire/Beechworth-to-Yackandandah-Rail-Trail"
+     },
+     {
+      "label": "Rural City of Wangaratta — Murray to Mountains",
+      "url": "https://www.wangaratta.vic.gov.au/Residents/Recreation/Trails-paths/Murray-to-Mountains-Trail"
+     }
+    ]
+   }
+  }
+ }
+}

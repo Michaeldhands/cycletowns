@@ -13,7 +13,7 @@ import { ASK_OPEN } from "@/lib/ask/open";
 
 type Status = { enabled: boolean; signedIn: boolean; greeting: string | null; starters: string[] };
 
-const HIDDEN_ON = [/^\/ask/, /^\/admin/, /^\/login/, /^\/join/, /^\/auth/];
+const HIDDEN_ON = [/^\/ask/, /^\/admin/, /^\/login/, /^\/join/, /^\/auth/, /^\/welcome/, /^\/preview/];
 
 export function AskDock() {
   const path = usePathname() || "/";
@@ -55,6 +55,7 @@ export function AskDock() {
     if (a && a.getAttribute("href")?.startsWith("/") && window.innerWidth < 760) setOpen(false);
   };
 
+  // (The holding page is served at "/" by a rewrite; CSS hides the dock there — see .holding in globals.css.)
   const hidden = HIDDEN_ON.some((r) => r.test(path));
   if (hidden && !open) return null;
 

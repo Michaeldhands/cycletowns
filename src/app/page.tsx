@@ -8,76 +8,65 @@ import { TownCard } from "@/components/Cards";
 import { Photo } from "@/components/Photo";
 import { HeroAsk } from "@/components/HeroAsk";
 import { starters } from "@/lib/ask/starters";
-import { CAT_DEFS } from "@/lib/towns";
-import { loadArticles, loadCatalog, rankTowns } from "@/lib/content";
+import { loadArticles, loadCatalog } from "@/lib/content";
 import { OriginalCard } from "@/components/NewsCards";
-import { DISTINCTIONS, homeOrder } from "@/lib/distinctions";
+import { DISTINCTIONS, distinctionOf, guideOrder } from "@/lib/distinctions";
+import { EDITION, inEdition, inspectionFor } from "@/lib/edition";
 import { Wheels } from "@/components/Distinction";
 
 export const revalidate = 300;
 
-/* The home page, in the order a first-time visitor needs it:
-   what this is → pick your riding → the towns → what we've written → the tool nobody else has →
-   why the rankings can be trusted → one invitation to join.
+/* The home page shows the product rather than describing it: what the guide is → the edition,
+   by distinction → one written verdict → ask the guide → the writing → why it can be trusted →
+   one invitation. Tools (planner, loop builder, events) live in the menu, not on the cover.
 
    Deliberately absent: an empty "your brand here" slot, a second newsletter form (the footer has
    one on every page), and three separate sign-up pitches saying the same thing. */
 
 export default async function Home() {
   const [c, articles, banners] = await Promise.all([loadCatalog(), loadArticles(), loadBanners()]);
-  const ranked = rankTowns(c);
-  const feat = c.towns.slice().sort(homeOrder).slice(0, 8);
-  const loopTown = c.towns.find((t) => t.id === "bright") || ranked[0];
+  const feat = c.towns.filter(inEdition).sort(guideOrder);
+  const feature = c.towns.find((t) => t.id === "bright") || feat[0];
+  const featureEntry = feature ? inspectionFor(feature.id) : undefined;
 
   return (
     <>
       <SiteNav />
 
-      {/* HERO */}
+      {/* HERO — what this is, in one line */}
       <div className="hero">
         <Photo src={bannerSrc(banners, "home-hero", 1600)} alt={bannerAlt(banners, "home-hero")} className="heroimg" />
         <div className="in" style={{ position: "relative", zIndex: 1 }}>
           <div className="hero-l">
+            <div className="herok">The Cycletowns guide · {EDITION.title}</div>
             <h1>
-              Find your
+              The best places
               <br />
-              next great ride.
+              to ride, judged.
             </h1>
             <div className="lede">
-              The world’s best <b>Cycletowns</b> — chosen and judged independently, with riders’ views alongside. Ask
-              where to ride in Victoria, and get a plan back.
+              Our inspectors ride every town unannounced and pay their own way. No town, business or brand can buy a
+              place in the guide.
             </div>
-            <HeroAsk chips={starters().slice(0, 3)} />
             <div className="btns">
-              <Link href="/towns" className="lk-coral big">
-                Explore towns
+              <Link href="/rankings" className="lk-coral big">
+                Read the guide
               </Link>
+              {feature && (
+                <Link href={`/towns/${feature.id}`} className="lk-ghost big onphoto">
+                  A sample entry: {feature.name}
+                </Link>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* RIDE TYPES */}
-      <div className="sec2">
-        <div className="in">
-          <div className="h2">What&apos;s your ride?</div>
-          <div className="lead">Whatever you ride, there’s a town for it — explore by the kind of riding you love.</div>
-          <LpCarousel>
-            {CAT_DEFS.map((cat) => (
-              <Link key={cat.id} href={`/rankings/${cat.id}`} className="cat">
-                <Photo src={bannerSrc(banners, `cat-${cat.id}`, 440)} alt={bannerAlt(banners, `cat-${cat.id}`)} />
-                <span className="cl">{cat.label}</span>
-              </Link>
-            ))}
-          </LpCarousel>
-        </div>
-      </div>
-
-      {/* TOP RANKED */}
+      {/* THE GUIDE — the edition, by distinction */}
       <div className="sec2 alt" id="towns">
         <div className="in">
-          <div className="kick">The guide</div>
-          <div className="h2">The world’s best Cycletowns</div>
+          <div className="kick">{EDITION.title}</div>
+          <div className="h2">{feat.length} towns, judged</div>
           <div className="distkey">
             {([1, 2, 3] as const).map((l) => (
               <div key={l}>
@@ -89,7 +78,7 @@ export default async function Home() {
           </div>
           <div className="lead">
             Every town in the guide is a good place to ride. The best carry one, two or three wheels. Distinctions stay
-            provisional until our inspectors have ridden there, unannounced. No one pays for one, ever.
+            provisional until our inspectors have ridden there.
           </div>
           <LpCarousel>
             {feat.map((t) => (
@@ -98,80 +87,55 @@ export default async function Home() {
           </LpCarousel>
           <div style={{ textAlign: "center", marginTop: 20 }}>
             <Link href="/rankings" className="lk-coral big">
-              See the whole guide ›
+              The whole guide ›
             </Link>
           </div>
         </div>
       </div>
 
-      {/* NEWS */}
-      <div className="sec2 alt" id="news" style={{ paddingTop: 0 }}>
+      {/* FROM THE GUIDE — show the product: a written verdict */}
+      {feature && featureEntry && (
+        <div className="sec2" id="entry">
+          <div className="in">
+            <div className="homeentry">
+              <div className="entryk">
+                <Wheels level={distinctionOf(feature).level} size={15} />
+                <span>From the guide · {feature.name} · sample entry</span>
+              </div>
+              <blockquote>{featureEntry.verdict}</blockquote>
+              <p>{featureEntry.body[0]}</p>
+              <Link href={`/towns/${feature.id}`} className="lk-ghost big">
+                Read the {feature.name} entry ›
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ASK THE GUIDE */}
+      <div className="sec2 askband" id="ask">
+        <div className="in" style={{ maxWidth: 760 }}>
+          <div className="kick">Ask the guide</div>
+          <div className="h2">Where should I ride this weekend?</div>
+          <div className="lead">Ask in plain words. Answers come from the guide’s own entries, routes and events — and it says so when it doesn’t know.</div>
+          <HeroAsk chips={starters().slice(0, 3)} />
+        </div>
+      </div>
+
+      {/* WRITING */}
+      <div className="sec2" id="news">
         <div className="in">
           <div className="kick">Written by the Cycletowns team</div>
-          <div className="h2">Cycletowns News</div>
-          <div className="lead">Town guides, route guides and features.</div>
+          <div className="h2">Stories from the road</div>
           <LpCarousel>
             {articles.slice(0, 8).map((a, i) => (
               <OriginalCard key={i} a={a} idx={i} />
             ))}
           </LpCarousel>
           <div style={{ textAlign: "center", marginTop: 18 }}>
-            <Link href="/news" className="lk-coral big">
-              Read the News ›
+            <Link href="/news" className="lk-ghost big">
+              All stories ›
             </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* LOOP BUILDER — the tool nobody else has, so it gets its own section */}
-      <div className="sec2" id="loop">
-        <div className="in">
-          <div className="hometool">
-            <div className="htl">
-              <div className="kick" style={{ textAlign: "left" }}>Route planner</div>
-              <h2>Build your own loop.</h2>
-              <p>
-                Pick a town, drop a pin where you’re staying and choose how far you feel like going. We find a loop on real
-                roads and paths, show you the climbing, and hand you a GPX for your head unit.
-              </p>
-              <ul className="htlist">
-                <li>
-                  <b>Real roads.</b> Routed on OpenStreetMap for road, gravel, MTB or e-bike.
-                </li>
-                <li>
-                  <b>Your pace.</b> Distance, climbing and a time estimate at the speed you actually ride.
-                </li>
-                <li>
-                  <b>Straight to your device.</b> Download the GPX, or sign up free to save it.
-                </li>
-              </ul>
-              <div className="btnpair">
-                <Link href={`/loop?town=${loopTown.id}`} className="lk-coral big">
-                  Build a loop in {loopTown.name} ›
-                </Link>
-                <Link href="/plan" className="lk-ghost big">
-                  Plan a whole trip
-                </Link>
-              </div>
-            </div>
-            <div className="htr" aria-hidden="true">
-              <div className="htstat">
-                <span>Distance</span>
-                <b>you choose</b>
-              </div>
-              <div className="htstat">
-                <span>Climbing</span>
-                <b>shown</b>
-              </div>
-              <div className="htstat">
-                <span>Your time</span>
-                <b>at your pace</b>
-              </div>
-              <div className="htstat">
-                <span>GPX</span>
-                <b>one tap</b>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -179,7 +143,7 @@ export default async function Home() {
       {/* WHY TRUST IT */}
       <div className="sec2 alt" id="trust">
         <div className="in">
-          <div className="kick">Why trust the guide</div>
+          <div className="kick">Why trust it</div>
           <div className="h2">Nothing here is for sale.</div>
           <div className="trustgrid">
             <div>

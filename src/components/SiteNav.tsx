@@ -54,7 +54,7 @@ export function SiteNav() {
           </Link>
           <AccountChip />
           <Link href="/plan" className="lk-coral navdesk">
-            ✨ {t("nav.planMyTrip")}
+            {t("nav.planMyTrip")}
           </Link>
           <button className="navtog" onClick={() => setOpen(!open)} aria-label={t("nav.openMenu")} aria-expanded={open}>
             ☰
@@ -78,7 +78,7 @@ export function SiteNav() {
             {t("nav.logIn")}
           </Link>
           <Link href="/plan" className="lk-coral" onClick={close}>
-            ✨ {t("nav.planMyTrip")}
+            {t("nav.planMyTrip")}
           </Link>
         </div>
       </div>

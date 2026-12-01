@@ -10,7 +10,7 @@ import { Wheels } from "./Distinction";
    table inside a tier: a town either is worth the trip or it isn't. Rider reviews appear beside
    each town as "Riders say" and never move it. */
 
-export function RankTable({ full: allFull, lite: allLite, scores = {}, initialScope = "all" }: { full: Town[]; lite: LiteTown[]; scores?: Record<string, TownScore>; initialScope?: "all" | Region }) {
+export function RankTable({ full: allFull, lite: allLite, scores = {}, initialScope = "all", scopes = true, liteTitle = "On our radar" }: { full: Town[]; lite: LiteTown[]; scores?: Record<string, TownScore>; initialScope?: "all" | Region; scopes?: boolean; liteTitle?: string }) {
   const [scope, setScope] = useState<"all" | Region>(initialScope);
   const [open, setOpen] = useState<string | null>(null);
 
@@ -20,14 +20,14 @@ export function RankTable({ full: allFull, lite: allLite, scores = {}, initialSc
 
   return (
     <>
-      <div className="scopebar" id="rankScopeBar">
+      {scopes && <div className="scopebar" id="rankScopeBar">
         <span className="scopelab">📍 Show me:</span>
         {SCOPES.map((s) => (
           <button key={s.id} className={"scopechip" + (s.id === scope ? " on" : "")} onClick={() => setScope(s.id)}>
             {s.label}
           </button>
         ))}
-      </div>
+      </div>}
 
       {tiers.map(({ lv, towns }) => (
         <section className="tier" key={lv}>
@@ -42,7 +42,7 @@ export function RankTable({ full: allFull, lite: allLite, scores = {}, initialSc
             <p className="tierempty">
               {lv === 3
                 ? "None yet. The third wheel is only awarded after an inspection in person — and our inspections are just beginning."
-                : "None in this region yet."}
+                : "None yet."}
             </p>
           ) : (
             <ul className="tierlist">
@@ -96,7 +96,7 @@ export function RankTable({ full: allFull, lite: allLite, scores = {}, initialSc
 
       {lite.length > 0 && (
         <div className="radarlist">
-          <h3>On our radar · {lite.length}</h3>
+          <h3>{liteTitle} · {lite.length}</h3>
           <p>Not in the guide yet. Researched next — tap one for what we know so far.</p>
           <div className="radarchips">
             {lite.map((t) => (
