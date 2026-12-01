@@ -1693,3 +1693,7 @@ body:has(#holding) .askfab{display:none}
 .askband{background:var(--teal);color:#fff}
 .askband .h2,.askband .lead{color:#fff}
 .askband .kick{color:#fff;opacity:.85}
+
+/* card caps: a quiet label where an emoji used to be */
+.wcap .wcapem{font-size:12px!important;font-weight:800;letter-spacing:.9px;text-transform:uppercase;line-height:1}
+.wcap .wpill{font-size:12px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 8px;border-radius:6px;line-height:1}

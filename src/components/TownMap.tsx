@@ -20,7 +20,7 @@ export function TownMap({ name, geo }: { name: string; geo: Geo }) {
       }).addTo(map);
       const icon = L.divIcon({
         className: "",
-        html: '<div style="width:34px;height:34px;border-radius:50%;background:#FD3D35;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:17px">🚴</div>',
+        html: '<div style="width:34px;height:34px;border-radius:50%;background:#FD3D35;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:17px"></div>',
         iconSize: [34, 34],
         iconAnchor: [17, 17],
       });

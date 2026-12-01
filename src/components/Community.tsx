@@ -68,9 +68,9 @@ export function PostCard({ p, showTown = false }: { p: Post; showTown?: boolean 
       <div className="body" style={{ whiteSpace: "pre-wrap" }}>{p.body}</div>
       {(showTown && town) || p.groups?.name ? (
         <div className="tagline">
-          {showTown && town && <Link href={`/towns/${town.id}`}>📍 {town.name}</Link>}
+          {showTown && town && <Link href={`/towns/${town.id}`}>{town.name}</Link>}
           {showTown && town && p.groups?.name ? " · " : ""}
-          {p.groups?.name && p.group_id && <Link href={`/groups/${p.group_id}`}>👥 {p.groups.name}</Link>}
+          {p.groups?.name && p.group_id && <Link href={`/groups/${p.group_id}`}>{p.groups.name}</Link>}
         </div>
       ) : null}
     </div>
@@ -161,7 +161,7 @@ export function CreateGroupForm({ userId, townId }: { userId: string; townId?: s
       <div className="field"><label>Privacy</label>
         <div className="filterchips">
           <button type="button" className={"filterchip" + (f.privacy === "public" ? " on" : "")} onClick={() => set("privacy", "public")}>Public — anyone can join</button>
-          <button type="button" className={"filterchip" + (f.privacy === "private" ? " on" : "")} onClick={() => set("privacy", "private")}>🔒 Private — approve requests</button>
+          <button type="button" className={"filterchip" + (f.privacy === "private" ? " on" : "")} onClick={() => set("privacy", "private")}>Private — approve requests</button>
         </div>
       </div>
       <button className="lk-coral big" onClick={create} disabled={busy}>{busy ? "Creating…" : "Create group"}</button>

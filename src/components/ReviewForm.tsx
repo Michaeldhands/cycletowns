@@ -57,7 +57,7 @@ export function ReviewForm({ townId, townName, userId, existing }: { townId: str
   if (state === "done")
     return (
       <div className="unlocknote" style={{ fontSize: 14, padding: 16 }}>
-        ⭐ Thanks — your review of {townName} is live and now part of what riders say about it.
+        Thanks — your review of {townName} is live and now part of what riders say about it.
       </div>
     );
   return (
@@ -66,7 +66,7 @@ export function ReviewForm({ townId, townName, userId, existing }: { townId: str
       <div className="csub" style={{ color: "var(--grey-m)", fontSize: 12, marginBottom: 10 }}>Five things that matter. Be honest — it’s the whole point.</div>
       {DIMS.map((d) => (
         <div className="dimrow" key={d} style={{ margin: "10px 0" }}>
-          <span className="dl" style={{ width: 120 }}>{DIM_LABELS[d][0]} {DIM_LABELS[d][1]}</span>
+          <span className="dl" style={{ width: 120 }}>{DIM_LABELS[d][1]}</span>
           <Stars value={dims[d]} onChange={(v) => setDims({ ...dims, [d]: v })} />
         </div>
       ))}

@@ -39,7 +39,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
         <div className="wov">
           <div className="winner">
             <div className="bc"><Link href="/">Cycletowns</Link> › <Link href="/news">News</Link> › <b>{a.series || a.kind || "Feature"}</b></div>
-            <div className="awards"><span className="award alt">★ Cycletowns Original{a.series ? ` · ${a.series} · Ep ${a.ep}` : ""}</span></div>
+            <div className="awards"><span className="award alt">Cycletowns Original{a.series ? ` · ${a.series} · Ep ${a.ep}` : ""}</span></div>
             <h1 style={{ fontSize: 46 }}>{a.title}</h1>
           </div>
         </div>

@@ -34,7 +34,7 @@ export function AuthForm({ mode, next = "/account" }: { mode: "join" | "login"; 
   if (state === "sent")
     return (
       <div className="unlocknote" style={{ fontSize: 14, padding: 16 }}>
-        ✉️ Check your inbox — we’ve sent a sign-in link to <b>{email}</b>. It opens straight into your account.
+        Check your inbox — we’ve sent a sign-in link to <b>{email}</b>. It opens straight into your account.
       </div>
     );
   return (

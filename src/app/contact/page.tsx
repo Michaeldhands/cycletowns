@@ -6,10 +6,10 @@ import { NetlifyForm } from "@/components/NetlifyForm";
 export const metadata: Metadata = { title: "Contact" };
 
 const CARDS: [string, string, string][] = [
-  ["💬", "General", "hello@cycletowns.com"],
-  ["🤝", "Partnerships", "partners@cycletowns.com"],
-  ["📰", "Press", "press@cycletowns.com"],
-  ["🛟", "Rider support", "support@cycletowns.com"],
+  ["", "General", "hello@cycletowns.com"],
+  ["", "Partnerships", "partners@cycletowns.com"],
+  ["", "Press", "press@cycletowns.com"],
+  ["", "Rider support", "support@cycletowns.com"],
 ];
 
 export default async function Contact({ searchParams }: PageProps<"/contact">) {
@@ -25,7 +25,7 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
         {CARDS.map(([e, n, m]) => (
           <div className="corole" key={n}>
             <div>
-              <div className="con">{e} {n}</div>
+              <div className="con">{n}</div>
               <div className="cod">{m}</div>
             </div>
             <a className="lk-teal" href={`mailto:${m}`}>Email us</a>

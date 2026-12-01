@@ -29,7 +29,7 @@ export default async function Partners() {
         <div className="wov">
           <div className="winner">
             <div className="bc"><Link href="/">Cycletowns</Link> › <b>Partner with us</b></div>
-            <div className="awards"><span className="award alt">🤝 Partner with Cycletowns</span></div>
+            <div className="awards"><span className="award alt">Partner with Cycletowns</span></div>
             <h1>Get in front of riders<br />who actually go.</h1>
             <div className="lede" style={{ color: "#fff", opacity: 0.95, maxWidth: 680 }}>
               Riders use Cycletowns to choose where to go and to plan what they do when they get there. Founding partners
@@ -53,12 +53,11 @@ export default async function Partners() {
           </div>
           <div className="whygrid whygrid3">
             {[
-              ["📊", "Your dashboard", "Live: riders saving your town, its reviews and groups, and your listing’s status. Next: views and enquiries for your own listing."],
+              ["", "Your dashboard", "Live: riders saving your town, its reviews and groups, and your listing’s status. Next: views and enquiries for your own listing."],
               ["✓", "Verified bike-friendly", "Live: a badge on your place card in the town guide, once we’ve checked your listing with you."],
-              ["🎟️", "One simple membership", "A flat monthly fee, no agency markup. New reporting is added to your tier as it ships, at the same price."],
+              ["", "One simple membership", "A flat monthly fee, no agency markup. New reporting is added to your tier as it ships, at the same price."],
             ].map(([e, t, s]) => (
               <div className="whycell" key={t}>
-                <div style={{ fontSize: 30 }}>{e}</div>
                 <div className="wl" style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginTop: 8 }}>{t}</div>
                 <div className="ws" style={{ color: "rgba(255,255,255,.78)", fontSize: 13.5, lineHeight: 1.45 }}>{s}</div>
               </div>
@@ -72,7 +71,6 @@ export default async function Partners() {
         <div className="psplit">
           {types.map((p) => (
             <div className="ptype" key={p.id} id={p.id}>
-              <div className="pem">{p.e}</div>
               <h3>{clean(p.name)}</h3>
               <p>{clean(p.pitch)}</p>
               {p.now.length > 0 ? <ul className="pnow">{p.now.map((b) => <li key={b}><span className="plive">Live</span>{clean(b)}</li>)}</ul> : <p className="wsub" style={{ display: "block", margin: "6px 0" }}>Nothing live yet — talk to us about being first.</p>}

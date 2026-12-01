@@ -31,7 +31,7 @@ export function LoopMap({ coords, start, height = 380, onPick }: { coords: LoopP
       if (s) {
         const icon = L.divIcon({
           className: "",
-          html: '<div style="width:30px;height:30px;border-radius:50%;background:#FD3D35;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:15px">🚴</div>',
+          html: '<div style="width:30px;height:30px;border-radius:50%;background:#FD3D35;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:15px"></div>',
           iconSize: [30, 30],
           iconAnchor: [15, 15],
         });

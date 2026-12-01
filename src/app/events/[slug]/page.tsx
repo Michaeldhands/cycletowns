@@ -90,7 +90,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             )}
             {town && (
               <Link href={`/plan?town=${town.id}`} className="lk-ghost big" style={{ textDecoration: "none" }}>
-                ✨ Plan the trip
+                Plan the trip
               </Link>
             )}
           </div>

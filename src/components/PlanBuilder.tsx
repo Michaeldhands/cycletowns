@@ -7,13 +7,12 @@ import { slugify, placeLine } from "@/lib/towns";
 
 export type TownOption = { id: string; name: string; region: string; country: string; flag: string };
 
-const KIND_ICON: Record<string, string> = { ride: "🚴", rest: "☕", race: "🏁" };
 
 export function PlanView({ plan, townName }: { plan: Plan; townName: string }) {
   return (
     <div className="planout">
       <p className="planhead">{plan.headline}</p>
-      {plan.whenNote && <div className="unlocknote" style={{ marginBottom: 14 }}>📅 {plan.whenNote}</div>}
+      {plan.whenNote && <div className="unlocknote" style={{ marginBottom: 14 }}>{plan.whenNote}</div>}
       <div className="plandays">
         {plan.days.map((d) => (
           <div className={"planday " + d.kind} key={d.day}>
@@ -23,13 +22,13 @@ export function PlanView({ plan, townName }: { plan: Plan; townName: string }) {
             </div>
             <div className="pdbody">
               <div className="pdtitle">
-                <span aria-hidden="true">{KIND_ICON[d.kind]}</span> {d.title}
+                {d.title}
               </div>
               {d.subtitle && <div className="pdsub">{d.subtitle}</div>}
               {d.route?.note && <p className="pdnote">{d.route.note}</p>}
               {d.cafe && (
                 <div className="pdline">
-                  ☕ <b>{d.cafe.name}</b>
+                  <b>{d.cafe.name}</b>
                   {d.cafe.note ? ` — ${d.cafe.note}` : ""}
                 </div>
               )}
@@ -37,7 +36,7 @@ export function PlanView({ plan, townName }: { plan: Plan; townName: string }) {
                 <div className="pdline">
                   {d.things.map((s, i) => (
                     <span key={i} style={{ marginRight: 12 }}>
-                      {s[0]} {s[1]}
+                      {s[1]}
                     </span>
                   ))}
                 </div>
@@ -108,7 +107,7 @@ export function PlanBuilder({ towns, data, initialTown, userId }: { towns: TownO
               <option value="">Choose a town…</option>
               {towns.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.flag} {t.name} — {placeLine(t.region, t.country, ", ")}
+                  {t.name} — {placeLine(t.region, t.country, ", ")}
                 </option>
               ))}
             </select>
@@ -162,22 +161,18 @@ export function PlanBuilder({ towns, data, initialTown, userId }: { towns: TownO
           </div>
           <div className="emptyprevg">
             <div className="epv">
-              <span className="epvi">🚴</span>
               <b>A ride for each day</b>
               <span>Matched to how you ride and what you came for — with distance, climbing and a map link.</span>
             </div>
             <div className="epv">
-              <span className="epvi">☕</span>
               <b>Where to stop</b>
               <span>The café on that day’s route, and the bike shop to know if something breaks.</span>
             </div>
             <div className="epv">
-              <span className="epvi">📅</span>
               <b>Timed to your dates</b>
               <span>Rest days placed sensibly, plus what the weather usually does when you’re there.</span>
             </div>
             <div className="epv">
-              <span className="epvi">🖨</span>
               <b>Yours to keep</b>
               <span>Print it, or save it to your account and edit it later.</span>
             </div>
@@ -193,7 +188,7 @@ export function PlanBuilder({ towns, data, initialTown, userId }: { towns: TownO
               <span className="wsub">Adjust anything above and it rebuilds instantly.</span>
             </div>
             <div className="wbar">
-              <button className="lk-ghost" onClick={() => window.print()}>🖨 Print</button>
+              <button className="lk-ghost" onClick={() => window.print()}>Print</button>
               {userId ? (
                 <button className="lk-coral" onClick={save} disabled={busy || !!saved}>{saved ? "Saved ✓" : busy ? "Saving…" : "Save this plan"}</button>
               ) : (

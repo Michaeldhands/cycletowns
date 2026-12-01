@@ -17,7 +17,7 @@ export function TownCard({ t }: { t: Town }) {
         <Distinction level={d.level} status={d.status} />
         <div className="nm">{t.name}</div>
         <div className="rg">
-          {t.flag} {placeLine(t.region, t.country)}
+          {placeLine(t.region, t.country)}
         </div>
         <div className="tags">
           {t.tags.slice(0, 3).map((x) => (
@@ -54,7 +54,7 @@ export function CafeCard({ t, p }: { t: Town; p: Place }) {
   return (
     <a className="wcard" href={gmaps(`${p.n} ${t.name}`)} target="_blank" rel="noopener">
       <div className="wcap cafe">
-        <span className="wcapem">☕</span>
+        <span className="wcapem">Café</span>
         {p.verified && <span className="wpill vpill">✓ Verified bike-friendly</span>}
       </div>
       <div className="wcb">
@@ -71,8 +71,8 @@ export function ShopCard({ t, p }: { t: Town; p: Place }) {
   return (
     <a className="wcard" href={gmaps(`${p.n} ${t.name}`)} target="_blank" rel="noopener">
       <div className="wcap shop">
-        <span className="wcapem">🔧</span>
-        {p.verified ? <span className="wpill vpill">✓ Verified bike-friendly</span> : p.hire ? <span className="wpill">{ebike ? "⚡ E-bike hire" : "🔧 Hire"}</span> : null}
+        <span className="wcapem">Bike shop</span>
+        {p.verified ? <span className="wpill vpill">✓ Verified bike-friendly</span> : p.hire ? <span className="wpill">{ebike ? "E-bike hire" : "Hire"}</span> : null}
       </div>
       <div className="wcb">
         <div className="wcn">{p.n}</div>
@@ -87,8 +87,7 @@ export function ThingCard({ t, s }: { t: Town; s: SeeDo }) {
   return (
     <a className="wcard" href={gmaps(`${s[1]} ${t.name}`)} target="_blank" rel="noopener">
       <div className="wcap thing">
-        <span className="wcapem">📍</span>
-        <span className="wpill">{s[0]}</span>
+        <span className="wcapem">See &amp; do</span>
       </div>
       <div className="wcb">
         <div className="wcn">{s[1]}</div>

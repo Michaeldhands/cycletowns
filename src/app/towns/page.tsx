@@ -55,7 +55,7 @@ export default async function TownsPage({ searchParams }: PageProps<"/towns">) {
               <div className="litegrid">
                 {lite.map((t) => (
                   <Link key={t.slug} href={`/towns/${t.slug}`} className="litechip">
-                    <span>{t.flag}</span>
+                    
                     <b>{t.name}</b>
                     <small>
                       {placeLine(t.region, t.country)}

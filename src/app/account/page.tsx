@@ -51,7 +51,7 @@ export default async function Account() {
 
           {!p?.onboarded && (
             <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: "18px 0" }}>
-              👋 Welcome to the bunch. Fill in your rider profile so your reviews carry context — it takes 30 seconds.
+              Welcome to the bunch. Fill in your rider profile so your reviews carry context — it takes 30 seconds.
             </div>
           )}
 

@@ -36,14 +36,14 @@ export function Subscribe({ source = "news", compact = false }: { source?: strin
   if (state === "done")
     return (
       <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: 0 }}>
-        ✉️ <b>Check your inbox.</b> We&rsquo;ve sent a confirmation link to <b>{email}</b> — click it and you&rsquo;re on the
+        <b>Check your inbox.</b> We&rsquo;ve sent a confirmation link to <b>{email}</b> — click it and you&rsquo;re on the
         list. We ask because it means nobody can sign you up but you. Nothing in your inbox? Have a look in spam.
       </div>
     );
   if (state === "saved")
     return (
       <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: 0 }}>
-        ✅ Got your address. Confirmation emails aren&rsquo;t switched on yet, so we&rsquo;ll be in touch when the first
+        Got your address. Confirmation emails aren&rsquo;t switched on yet, so we&rsquo;ll be in touch when the first
         newsletter goes out — and there&rsquo;ll be an unsubscribe link in it.
       </div>
     );

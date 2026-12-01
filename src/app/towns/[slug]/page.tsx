@@ -158,7 +158,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
                 </span>
               )}
               <span className="sc">
-                {t.flag} {placeLine(t.region, t.country)}
+                {placeLine(t.region, t.country)}
               </span>
             </div>
             <div className="wbar">
@@ -266,19 +266,16 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
             </div>
             <div className="whenlines">
               <div className="wl">
-                🚴
                 <div>
                   <b>Best riding:</b> {w.best}
                 </div>
               </div>
               <div className="wl">
-                👥
                 <div>
                   <b>Peak crowds:</b> {w.peak}
                 </div>
               </div>
               <div className="wl">
-                💸
                 <div>
                   <b>Best value:</b> {w.quiet}
                 </div>
@@ -290,7 +287,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
             <div className="gtkgrid">
               {w.getting && (
                 <div className="f">
-                  <span className="fi">📍</span>
                   <div>
                     <b>Getting there.</b> {w.getting}
                   </div>
@@ -298,7 +294,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               )}
               {w.terrain && (
                 <div className="f">
-                  <span className="fi">⛰️</span>
                   <div>
                     <b>Terrain.</b> {w.terrain}
                   </div>
@@ -306,7 +301,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               )}
               {w.climate && (
                 <div className="f">
-                  <span className="fi">🌤️</span>
                   <div>
                     <b>Climate.</b> {w.climate}
                   </div>
@@ -314,7 +308,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               )}
               {w.currency && (
                 <div className="f">
-                  <span className="fi">💶</span>
                   <div>
                     <b>Currency &amp; language.</b> {w.currency}
                   </div>
@@ -322,7 +315,6 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               )}
               {w.tip && (
                 <div className="f">
-                  <span className="fi">💡</span>
                   <div>
                     <b>Local tip.</b> {w.tip}
                   </div>
@@ -385,7 +377,7 @@ export default async function TownPage({ params }: PageProps<"/towns/[slug]">) {
               <Link href={`/groups/${g.id}`} className="wcard" key={g.id} style={{ textDecoration: "none" }}>
                 <div className="wph" style={{ height: 110 }}>
                   <Photo src={ridePic("group", "grp-" + g.id, 520)} />
-                  <span className="wpill">{g.privacy === "public" ? "Public" : "🔒 Private"}</span>
+                  <span className="wpill">{g.privacy === "public" ? "Public" : "Private"}</span>
                 </div>
                 <div className="wcb">
                   <div className="wcn">{g.name}</div>
@@ -534,7 +526,7 @@ async function LiteTownPage({ c, slug, userId }: { c: Catalog; slug: string; use
             <h1>{l.name}</h1>
             <div className="meta">
               <span className="sc">
-                {l.flag} {placeLine(l.region, l.country)}
+                {placeLine(l.region, l.country)}
               </span>
               <span className="sc">Guide in progress</span>
             </div>

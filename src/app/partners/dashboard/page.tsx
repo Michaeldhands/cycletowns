@@ -39,8 +39,8 @@ export default async function PartnerDashboard({ searchParams }: PageProps<"/par
         <div className="in" style={{ maxWidth: 980 }}>
           <div className="kick">Partners</div>
           <div className="h2">Your listings</div>
-          {sp.claimed && <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: "0 auto 18px", maxWidth: 640 }}>✅ Claim received. We verify every listing by hand — usually within one business day — and email you when the badge is live.</div>}
-          {sp.upgraded && <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: "0 auto 18px", maxWidth: 640 }}>🎉 Thanks — your plan is active. It can take a few seconds to show here.</div>}
+          {sp.claimed && <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: "0 auto 18px", maxWidth: 640 }}>Claim received. We verify every listing by hand — usually within one business day — and email you when the badge is live.</div>}
+          {sp.upgraded && <div className="unlocknote" style={{ fontSize: 14, padding: 14, margin: "0 auto 18px", maxWidth: 640 }}>Thanks — your plan is active. It can take a few seconds to show here.</div>}
           {listings.length === 0 && (
             <div className="lead">You haven’t claimed a listing yet. <Link href="/partners/claim">Claim yours ›</Link></div>
           )}

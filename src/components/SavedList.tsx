@@ -21,7 +21,7 @@ export function SavedList({ userId }: { userId?: string | null }) {
       {lite.length > 0 && (
         <div className="litegrid" style={{ marginTop: 16 }}>
           {lite.map((t) => t && (
-            <Link key={t.slug} href={`/towns/${t.slug}`} className="litechip"><span>{t.flag}</span><b>{t.name}</b><small>{placeLine(t.region, t.country)}</small></Link>
+            <Link key={t.slug} href={`/towns/${t.slug}`} className="litechip"><b>{t.name}</b><small>{placeLine(t.region, t.country)}</small></Link>
           ))}
         </div>
       )}

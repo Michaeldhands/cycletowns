@@ -39,7 +39,7 @@ export default async function GroupPage({ params }: PageProps<"/groups/[id]">) {
           <div className="winner">
             <div className="bc"><Link href="/">Cycletowns</Link> › {town && <Link href={`/towns/${town.id}`}>{town.name}</Link>} › <b>{g.name}</b></div>
             <div className="awards">
-              <span className="award alt">{g.privacy === "public" ? "Public group" : "🔒 Private group"}</span>
+              <span className="award alt">{g.privacy === "public" ? "Public group" : "Private group"}</span>
               {g.discipline && <span className="award">{g.discipline}</span>}
               {g.ride_day && <span className="award">{g.ride_day}{g.ride_time ? ` · ${g.ride_time}` : ""}</span>}
             </div>

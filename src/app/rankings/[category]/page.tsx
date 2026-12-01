@@ -35,7 +35,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
   // radar towns named as heroes for this category
   const heroNames = new Set(CAT_HERO[d.id] || []);
   const lite = c.lite.filter((t) => inEdition(t) && heroNames.has(t.name) && (scope === "all" || regionOf(t.country) === scope));
-  const scopeName = SCOPES.find((s) => s.id === scope)?.label || "🌏 Worldwide";
+  const scopeName = SCOPES.find((s) => s.id === scope)?.label || "Worldwide";
   return (
     <>
       <TopBar back={{ href: "/rankings", label: "The guide" }} />
@@ -48,7 +48,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
             </div>
             <div className="awards">
               <span className="award alt">
-                {d.icon} {d.label}
+                {d.label}
               </span>
             </div>
             <h1>The best {d.label} Cycletowns</h1>
@@ -68,7 +68,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
               className={"catchip" + (c.id === d.id ? " on" : "")}
               style={{ textDecoration: "none" }}
             >
-              {c.icon} {c.label}
+              {c.label}
             </Link>
           ))}
         </div>
@@ -83,14 +83,13 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
             {full.map((t) => (
               <Link href={`/towns/${t.id}`} className="rankrow" key={t.id} style={{ textDecoration: "none", color: "inherit" }}>
                 <span className="rnum"><Wheels level={distinctionOf(t).level} size={13} /></span>
-                <span className="rfl">{t.flag}</span>
                 <span className="rnm">
                   {t.name}
                   <small>
                     {placeLine(t.region, t.country)}
                   </small>
                 </span>
-                <span className="catfit">{(CAT_HERO[d.id] || []).includes(t.name) ? `${d.icon} known for ${d.label.toLowerCase()}` : ""}</span>
+                <span className="catfit">{(CAT_HERO[d.id] || []).includes(t.name) ? `known for ${d.label.toLowerCase()}` : ""}</span>
                 <span className="rsc" style={{ fontSize: 12.5 }}>{DISTINCTIONS[distinctionOf(t).level].short}</span>
                 <span className="rgo">View ›</span>
               </Link>
@@ -98,14 +97,13 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
             {lite.map((t) => (
               <Link href={`/towns/${t.slug}`} className="rankrow lk" key={t.slug} style={{ textDecoration: "none", color: "inherit" }}>
                 <span className="rnum">·</span>
-                <span className="rfl">{t.flag}</span>
                 <span className="rnm">
                   {t.name}
                   <small>
                     {placeLine(t.region, t.country)}
                   </small>
                 </span>
-                <span className="catfit">{d.icon} on the radar</span>
+                <span className="catfit">on the radar</span>
                 <span className="rsc" style={{ color: "var(--grey-m)" }}>
                   —
                 </span>

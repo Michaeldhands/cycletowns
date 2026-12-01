@@ -81,7 +81,7 @@ export function EventBrowser({ events, townNames }: { events: CtEvent[]; townNam
           <button type="button" className={"filterchip" + (disc === "" ? " on" : "")} onClick={() => setDisc("")}>All disciplines</button>
           {DISCIPLINES.map((d) => (
             <button key={d.id} type="button" className={"filterchip" + (disc === d.id ? " on" : "")} onClick={() => setDisc(d.id)}>
-              {d.emoji} {d.label}
+              {d.label}
             </button>
           ))}
         </div>

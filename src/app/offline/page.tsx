@@ -9,7 +9,6 @@ export default function Offline() {
   return (
     <div style={{ minHeight: "100dvh", display: "grid", placeItems: "center", padding: 24, textAlign: "center" }}>
       <div style={{ maxWidth: 420 }}>
-        <div style={{ fontSize: 46, marginBottom: 12 }}>🚴</div>
         <h1 style={{ fontFamily: "var(--disp)", textTransform: "uppercase", fontSize: 34, lineHeight: 0.95, marginBottom: 10 }}>
           No signal out here.
         </h1>

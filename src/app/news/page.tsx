@@ -28,7 +28,7 @@ export default async function News() {
             <Link href={`/news/${articleSlug(feat)}`} className="nfeat" style={{ textDecoration: "none", color: "#fff" }}>
               <Photo src={articleImage(feat, 900, "feat-0")} alt={feat.title} />
               <div className="nov">
-                <span className="ntag">★ Cycletowns Original{feat.series ? ` · ${feat.series}` : ""}</span>
+                <span className="ntag">Cycletowns Original{feat.series ? ` · ${feat.series}` : ""}</span>
                 <h3>{feat.title}</h3>
                 <p>{feat.dek}</p>
                 <div className="nmeta">Cycletowns Originals</div>
@@ -47,7 +47,7 @@ export default async function News() {
               ))}
             </div>
           </div>
-          <div className="nbandhd"><h3>✎ Cycletowns Originals</h3><span className="wsub">Written by our team, from the towns in the guide</span></div>
+          <div className="nbandhd"><h3>Cycletowns Originals</h3><span className="wsub">Written by our team, from the towns in the guide</span></div>
           <div className="newsgrid">
             {ARTICLES.map((a, i) => <NewsGridCard key={i} a={a} idx={i} />)}
           </div>
@@ -59,9 +59,9 @@ export default async function News() {
             </p>
             <Subscribe source="news" />
           </div>
-          <div className="nbandhd" style={{ marginTop: 34 }}><h3>📣 From @cycletowns</h3><span className="wsub">Follow the journey on Instagram, YouTube &amp; LinkedIn</span></div>
+          <div className="nbandhd" style={{ marginTop: 34 }}><h3>From @cycletowns</h3><span className="wsub">Follow the journey on Instagram, YouTube &amp; LinkedIn</span></div>
           <div className="wbar" style={{ marginTop: 8 }}>
-            <a className="lk-ghost" href="https://www.instagram.com/cycletowns" target="_blank" rel="noopener">📷 Instagram</a>
+            <a className="lk-ghost" href="https://www.instagram.com/cycletowns" target="_blank" rel="noopener">Instagram</a>
             <a className="lk-ghost" href="https://www.youtube.com/@cycletownshq" target="_blank" rel="noopener">▶ YouTube</a>
             <a className="lk-ghost" href="https://www.linkedin.com/company/cycletowns/" target="_blank" rel="noopener">in LinkedIn</a>
           </div>

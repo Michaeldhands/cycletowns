@@ -29,14 +29,14 @@ export type CtEvent = {
 export const EVENTS = eventsJson as unknown as CtEvent[];
 
 export const DISCIPLINES: { id: CtEvent["discipline"]; label: string; emoji: string }[] = [
-  { id: "road", label: "Road", emoji: "🚴" },
-  { id: "gravel", label: "Gravel", emoji: "🌾" },
-  { id: "mtb", label: "MTB", emoji: "⛰️" },
-  { id: "mixed", label: "Mixed", emoji: "🔀" },
+  { id: "road", label: "Road", emoji: "" },
+  { id: "gravel", label: "Gravel", emoji: "" },
+  { id: "mtb", label: "MTB", emoji: "" },
+  { id: "mixed", label: "Mixed", emoji: "" },
 ];
 
 export const disciplineLabel = (d: string) => DISCIPLINES.find((x) => x.id === d)?.label || d;
-export const disciplineEmoji = (d: string) => DISCIPLINES.find((x) => x.id === d)?.emoji || "🚴";
+export const disciplineEmoji = (d: string) => DISCIPLINES.find((x) => x.id === d)?.emoji || "";
 
 /** A published date that has already passed tells a rider nothing useful — fall back to the pattern. */
 export const isUpcoming = (e: CtEvent) => Boolean(e.next_date && new Date(e.next_date) >= new Date(new Date().toDateString()));

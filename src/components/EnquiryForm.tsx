@@ -32,7 +32,7 @@ export function EnquiryForm({ types, towns }: { types: PType[]; towns: { id: str
   if (state === "done")
     return (
       <div className="unlocknote" style={{ fontSize: 14.5, padding: 18 }}>
-        ✅ <b>Got it.</b> A real person will read this and reply within one business day, to <b>{f.email}</b>. If it’s
+        <b>Got it.</b> A real person will read this and reply within one business day, to <b>{f.email}</b>. If it’s
         urgent, email partners@cycletowns.com directly.
       </div>
     );

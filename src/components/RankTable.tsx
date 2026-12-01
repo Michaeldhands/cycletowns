@@ -21,7 +21,7 @@ export function RankTable({ full: allFull, lite: allLite, scores = {}, initialSc
   return (
     <>
       {scopes && <div className="scopebar" id="rankScopeBar">
-        <span className="scopelab">📍 Show me:</span>
+        <span className="scopelab">Show me:</span>
         {SCOPES.map((s) => (
           <button key={s.id} className={"scopechip" + (s.id === scope ? " on" : "")} onClick={() => setScope(s.id)}>
             {s.label}
@@ -53,7 +53,6 @@ export function RankTable({ full: allFull, lite: allLite, scores = {}, initialSc
                 return (
                   <li key={t.id}>
                     <div className="tierrow">
-                      <span className="tflag">{t.flag}</span>
                       <Link href={`/towns/${t.id}`} className="tname">
                         {t.name}
                         <small>{placeLine(t.region, t.country)}</small>
@@ -101,7 +100,7 @@ export function RankTable({ full: allFull, lite: allLite, scores = {}, initialSc
           <div className="radarchips">
             {lite.map((t) => (
               <Link href={`/towns/${t.slug}`} key={t.slug} className="radarchip">
-                <span>{t.flag}</span> {t.name}
+                {t.name}
               </Link>
             ))}
           </div>
